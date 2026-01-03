@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SPARTAN PERFORMANCE // DUTCH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    <!--
+      Custom Tailwind configuration extends the default palette and fonts to include
+      colors and typefaces consistent with the Spartan Performance brand. JetBrains
+      Mono is used for monospaced elements like meta tags and notes, while Oswald
+      provides a strong, condensed headline style. The colours defined under
+      the `spartan` namespace give a consistent dark theme punctuated by blood red accents.
+    -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        spartan: {
+                            black: '#050505',
+                            slate: '#64748b',
+                            blood: '#991b1b',
+                            surface: '#0f0f0f',
+                            border: '#262626'
+                        }
+                    },
+                    fontFamily: {
+                        header: ['Oswald', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #e2e8f0; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .active-date {
+            border-color: #991b1b;
+            background: linear-gradient(180deg, #1a0505 0%, #050505 100%);
+            box-shadow: 0 0 20px rgba(153, 27, 27, 0.2);
+        }
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="pb-24">
+
+    <!-- Header section containing a logo, site title and subtitle. The logo will be shown
+         from the accompanying logo.jpg image; if unavailable, fallback text appears. -->
+    <header class="pt-8 pb-4 border-b border-spartan-border bg-gradient-to-b from-spartan-surface to-spartan-black">
+        <div class="flex flex-col items-center justify-center">
+            
+            <div class="h-32 w-32 mb-4 bg-black border border-spartan-border shadow-2xl flex items-center justify-center overflow-hidden">
+                <img src="logo.jpg" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('fallback-logo').style.display='flex'">
+                
+                <!-- Fallback content shown if the logo image cannot be loaded -->
+                <div id="fallback-logo" class="hidden flex-col items-center justify-center">
+                    <span class="text-spartan-blood font-header text-4xl">SP</span>
+                </div>
+            </div>
+
+            <h1 class="font-header text-3xl tracking-widest text-white uppercase">Spartan <span class="text-spartan-blood">Performance</span></h1>
+            <p class="text-xs font-mono text-spartan-slate tracking-[0.3em] uppercase mt-1">Tactical Readiness Division</p>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 mt-6">
+
+        <div class="mb-8">
+            <div class="flex justify-between items-end mb-2 px-1">
+                <span class="text-[10px] font-mono text-spartan-blood uppercase tracking-widest">Operational Timeline</span>
+                <span id="current-month-display" class="text-xs font-header text-gray-400 uppercase">JAN 2026</span>
+            </div>
+            
+            <!-- Calendar strip is dynamically populated by JavaScript -->
+            <div id="calendar-strip" class="flex gap-2 overflow-x-auto hide-scroll pb-4 snap-x">
+                </div>
+        </div>
+
+        <div id="dynamic-content" class="fade-in min-h-[400px]">
+            
+            <!-- Default content shown when no training day is selected -->
+            <div class="bg-spartan-surface border-l-4 border-spartan-blood p-5 rounded-r-lg mb-6 shadow-lg relative overflow-hidden">
+                <div class="absolute -right-4 -top-4 text-spartan-slate opacity-[0.05] font-header text-9xl select-none">!</div>
+                <h3 class="text-spartan-blood font-mono text-xs font-bold tracking-[0.2em] uppercase mb-3">Commander's Intent</h3>
+                <p id="intent-text" class="text-gray-300 text-sm leading-relaxed font-light">
+                    Select a training day from the timeline above.
+                </p>
+            </div>
+
+            <div id="workout-feed" class="space-y-4">
+                </div>
+
+        </div>
+
+        <div class="mt-12 text-center border-t border-spartan-border pt-6 opacity-60">
+            <p class="text-spartan-slate font-mono text-[10px] leading-relaxed italic max-w-xs mx-auto">
+                "Speed, surprise, and violence of action is what's required for decisive and overwhelming force. Train like it."
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+        // ==========================================
+        // PROGRAMMING DATABASE
+        // This is where you paste your workouts. Feel free to extend
+        // this object with additional dates and blocks for new days.
+        // ==========================================
+        const TRAINING_DATA = {
+            
+            // --- DAY 1: DUTCH ---
+            "2026-01-05": {
+                title: "DUTCH // DAY 01",
+                intent: "Welcome to your first day of DUTCH. Let's set the tone and kick off with some squats. Big pump before we leave the gym today!",
+                blocks: [
+                    {
+                        type: "BLOCK A: WARM-UP (2 ROUNDS)",
+                        drills: [
+                            { name: "Spiderman w/ Rotation", reps: "5/side", videoId: "zzMZR0arjsc?si=XLZCvkauIFGi27qb" },
+                            { name: "Plank Toe Touch", reps: "5" },
+                            { name: "Prone Scorpion", reps: "5/side" },
+                            { name: "Child's Pose", reps: "15-20 sec" },
+                            { name: "Cobra Pose", reps: "15-20 sec" },
+                            { name: "A-Skip", reps: "25m" },
+                            { name: "Backward Open Hip Skip", reps: "25m" }
+                        ]
+                    },
+                    {
+                        type: "BLOCK B: STRENGTH & POWER",
+                        drills: [
+                            { name: "Box Squat", sets: "3", reps: "5", notes: "Explosive drive" },
+                            { name: "Seated DB Vertical Jump", sets: "3", reps: "5", notes: "Max height" }
+                        ]
+                    },
+                    {
+                        type: "BLOCK C: STRENGTH",
+                        drills: [
+                            { name: "Chest Supported DB Row", sets: "4", reps: "8", notes: "Squeeze at top" }
+                        ]
+                    },
+                    {
+                        type: "BLOCK D: POSTERIOR CHAIN",
+                        drills: [
+                            { name: "Romanian Deadlift", sets: "4", reps: "12/10/10/10", notes: "Control the eccentric" },
+                            { name: "Pallof Rotations", sets: "3", reps: "5/side", notes: "Core stiffness" }
+                        ]
+                    },
+                    {
+                        type: "BLOCK E: CIRCUIT (20-10-5)",
+                        notes: "RPE 9. Rest 15s between exercises. Rest 1m between rounds.",
+                        drills: [
+                            { name: "DB Hammer Curl", reps: "20-10-5" },
+                            { name: "DB Shrug", reps: "20-10-5" },
+                            { name: "Rower (Calories)", reps: "20-10-5" },
+                            { name: "DB Skull Crusher", reps: "20-10-5" },
+                            { name: "DB Reverse Fly", reps: "20-10-5" }
+                        ]
+                    },
+                    {
+                        type: "BLOCK F: COOL DOWN",
+                        drills: [
+                            { name: "Box Breathing", reps: "4-4-4-4", notes: "Down-regulate to Parasympathetic state." }
+                        ]
+                    }
+                ]
+            },
+
+            // --- DAY 2 EXAMPLE (You can edit this later) ---
+            "2026-01-06": {
+                title: "DUTCH // DAY 02",
+                intent: "Active Recovery. Flush the system.",
+                blocks: [
+                    {
+                        type: "MAIN EFFORT",
+                        drills: [
+                            { name: "Zone 2 Cardio", reps: "45 Mins", notes: "HR 135-150 BPM" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // ==========================================
+        // LOGIC ENGINE (DO NOT EDIT BELOW)
+        // Handles calendar rendering and day loading.
+        // ==========================================
+        const todayStr = new Date().toISOString().split('T')[0];
+        let selectedDate = todayStr;
+
+        // Force to Jan 05 if today has no data (for testing)
+        if(!TRAINING_DATA[todayStr]) selectedDate = "2026-01-05";
+
+        function init() {
+            renderCalendar();
+            loadDay(selectedDate);
+        }
+
+        function renderCalendar() {
+            const container = document.getElementById('calendar-strip');
+            container.innerHTML = '';
+            
+            // Show 2 days back, 12 days forward relative to selected date
+            let baseDate = new Date(selectedDate);
+            baseDate.setDate(baseDate.getDate() - 2);
+
+            for (let i = 0; i < 14; i++) {
+                let d = new Date(baseDate);
+                d.setDate(baseDate.getDate() + i);
+                let dateKey = d.toISOString().split('T')[0];
+                let dayName = d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
+                let dayNum = d.getDate();
+                let isActive = dateKey === selectedDate;
+                let hasData = TRAINING_DATA[dateKey] !== undefined;
+
+                let el = document.createElement('button');
+                el.className = `flex-shrink-0 w-16 h-20 rounded-md flex flex-col items-center justify-center border transition-all duration-200 snap-center ${
+                    isActive 
+                    ? 'active-date text-white' 
+                    : 'bg-[#0f0f0f] border-spartan-border text-gray-500 hover:border-gray-600'
+                }`;
+                el.onclick = () => { selectedDate = dateKey; renderCalendar(); loadDay(dateKey); };
+                el.innerHTML = `
+                    <span class="text-[10px] font-bold tracking-wider mb-1 ${isActive ? 'text-spartan-blood' : ''}">${dayName}</span>
+                    <span class="text-xl font-header font-medium">${dayNum}</span>
+                    <div class="h-1 w-1 rounded-full mt-1 ${hasData ? (isActive ? 'bg-white' : 'bg-spartan-slate') : 'bg-transparent'}"></div>
+                `;
+                container.appendChild(el);
+            }
+        }
+
+        function loadDay(date) {
+            const data = TRAINING_DATA[date];
+            const intentEl = document.getElementById('intent-text');
+            const feedEl = document.getElementById('workout-feed');
+            
+            // Animation Reset
+            const contentArea = document.getElementById('dynamic-content');
+            contentArea.classList.remove('fade-in');
+            void contentArea.offsetWidth;
+            contentArea.classList.add('fade-in');
+
+            feedEl.innerHTML = '';
+
+            if (!data) {
+                intentEl.innerHTML = "<span class='text-spartan-slate'>// NO DATA</span><br>Rest day or schedule pending.";
+                feedEl.innerHTML = `<div class="text-center py-12 opacity-30 font-header text-xl tracking-widest">OFF DUTY</div>`;
+                return;
+            }
+
+            intentEl.innerHTML = `<span class="text-white font-bold block mb-2 font-header tracking-wide text-lg">${data.title}</span>${data.intent}`;
+
+            data.blocks.forEach(block => {
+                // Header
+                const header = document.createElement('div');
+                header.className = "flex items-center gap-3 mt-6 mb-3";
+                header.innerHTML = `
+                    <div class="h-px w-4 bg-spartan-blood"></div>
+                    <span class="text-xs font-bold text-spartan-slate tracking-[0.2em] uppercase">${block.type}</span>
+                    <div class="h-px flex-grow bg-spartan-border"></div>
+                `;
+                feedEl.appendChild(header);
+
+                // Notes for the Block (if any)
+                if(block.notes) {
+                    const noteDiv = document.createElement('div');
+                    noteDiv.className = "text-xs font-mono text-spartan-blood mb-3 italic px-2";
+                    noteDiv.innerText = `NOTE: ${block.notes}`;
+                    feedEl.appendChild(noteDiv);
+                }
+
+                // Drills
+                if(block.drills) {
+                    block.drills.forEach(drill => {
+                        const card = document.createElement('div');
+                        card.className = "bg-spartan-surface border border-spartan-border p-3 rounded mb-2 hover:border-gray-600 transition";
+                        
+                        let metaTags = '';
+                        if(drill.sets) metaTags += `<span class="text-xs text-gray-400 bg-black px-2 py-1 rounded border border-white/10">Sets: <b class="text-white">${drill.sets}</b></span>`;
+                        if(drill.reps) metaTags += `<span class="text-xs text-gray-400 bg-black px-2 py-1 rounded border border-white/10">Reps: <b class="text-white">${drill.reps}</b></span>`;
+
+                        card.innerHTML = `
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-white font-bold uppercase tracking-wide">${drill.name}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                ${metaTags}
+                            </div>
+                            ${drill.notes ? `<div class="mt-2 pt-2 border-t border-white/5 text-[10px] text-spartan-slate font-mono">// ${drill.notes}</div>` : ''}
+                            ${drill.videoId ? `<div class="mt-2"><iframe class="w-full" style="aspect-ratio: 16/9;" src="https://www.youtube.com/embed/${drill.videoId}" title="${drill.name} video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : ''}
+                        `;
+                        feedEl.appendChild(card);
+                    });
+                }
+            });
+        }
+
+        // Initialise the interface on load
+        init();
+    </script>
+</body>
+</html>
